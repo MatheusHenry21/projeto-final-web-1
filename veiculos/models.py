@@ -1,7 +1,8 @@
 from django.db import models
+from core.models import BaseModel
 
 
-class Veiculo(models.Model):
+class Veiculo(BaseModel):
     placa = models.CharField(max_length=10, unique=True)
     marca = models.CharField(max_length=50)
     modelo = models.CharField(max_length=50)

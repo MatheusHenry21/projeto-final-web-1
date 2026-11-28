@@ -1,6 +1,7 @@
 from django.db import models
+from core.models import BaseModel
 
-class Cliente(models.Model):
+class Cliente(BaseModel):
     nome = models.CharField(max_length=150)
     cpf = models.CharField(max_length=14, unique=True)
     telefone = models.CharField(max_length=20)

@@ -1,7 +1,7 @@
 from django.db import models
+from core.models import BaseModel
 
-
-class OrdemServico(models.Model):
+class OrdemServico(BaseModel):
 
     data_abertura = models.DateField()
     descricao_problema = models.TextField()

@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'pecas',
     'ordens_servico',
     'veiculos',
+    'core',
 ]
 
 MIDDLEWARE = [
