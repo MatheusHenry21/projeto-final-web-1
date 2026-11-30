@@ -1,3 +1,12 @@
-from django.shortcuts import render
+from rest_framework.viewsets import ModelViewSet
+from .models import Veiculo
+from .serializers import VeiculoSerializer
 
-# Create your views here.
+
+class VeiculoViewSet(ModelViewSet):
+    queryset = Veiculo.objects.filter(deletado=False)
+    serializer_class = VeiculoSerializer
+
+    def perform_destroy(self, instance):
+        instance.deletado = True
+        instance.save()
