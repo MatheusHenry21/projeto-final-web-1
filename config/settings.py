@@ -91,6 +91,13 @@ REST_FRAMEWORK = {
     ),
 }
 
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+        'LOCATION': 'oficina-api',
+    }
+}
+
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
