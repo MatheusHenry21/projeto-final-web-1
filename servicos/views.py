@@ -8,8 +8,9 @@ from .serializers import ServicoSerializer
 
 @method_decorator(cache_page(60), name='list')
 class ServicoViewSet(ModelViewSet):
-    queryset = Servico.objects.filter(deletado=False)
+    queryset = Servico.objects.filter(deletado=False).order_by('id')
     serializer_class = ServicoSerializer
+    search_fields = ['descricao']
 
     def perform_destroy(self, instance):
         instance.deletado = True

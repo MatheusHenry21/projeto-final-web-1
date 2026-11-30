@@ -8,8 +8,9 @@ from .serializers import ClienteSerializer
 
 @method_decorator(cache_page(60), name='list')
 class ClienteViewSet(ModelViewSet):
-    queryset = Cliente.objects.filter(deletado=False)
+    queryset = Cliente.objects.filter(deletado=False).order_by('id')
     serializer_class = ClienteSerializer
+    search_fields = ['nome', 'cpf', 'email']
 
     def perform_destroy(self, instance):
         instance.deletado = True
